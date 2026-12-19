@@ -1,6 +1,6 @@
 # Trilhos
 
-An interactive atlas of mainland Portugal’s PR and PRC routes and local walking trails published by municipalities, parishes and parks. At wider zooms, numbered markers cluster nearby mapped trails by their GPS positions. Select a cluster to zoom in or an individual marker to open its trail. At zoom level 11 terrain and available GPS tracks appear. Concelho boundaries remain visible and clickable. The hosted map shades [Mapzen elevation tiles on AWS](https://registry.opendata.aws/terrain-tiles/) and overlays roads, paths and place names from OpenStreetMap. The municipality map, route clusters, GPS tracks and a Lousã relief image also work offline by opening `dist/index.html`.
+An interactive atlas of mainland Portugal’s PR and PRC routes and local walking trails published by municipalities, parishes and parks. At wider zooms, numbered markers cluster nearby mapped trails by their GPS positions. Select a cluster to jump to its detailed map or an individual marker to open its trail. At zoom level 11 terrain and available GPS tracks appear. Concelho boundaries remain visible and clickable. The hosted map shades [Mapzen elevation tiles on AWS](https://registry.opendata.aws/terrain-tiles/) and overlays roads, paths and place names from OpenStreetMap. The municipality map, route clusters, GPS tracks and a Lousã relief image also work offline by opening `dist/index.html`.
 
 ## Data
 

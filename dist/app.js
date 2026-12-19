@@ -239,7 +239,7 @@ function redrawRouteMarkers() {
   routeMarkerLayer.clearLayers();
   if (zoom>=detailZoom) return;
   for (const {latlng,count,route} of clustersByZoom.get(Math.floor(zoom))) {
-    const title=route ? routeCode(route.trail)+' · '+route.trail.name : trailCountLabel(count)+' · Zoom in';
+    const title=route ? routeCode(route.trail)+' · '+route.trail.name : trailCountLabel(count)+' · View trails';
     const size=route ? 20 : count<10 ? 32 : count<100 ? 38 : 44;
     const marker=L.marker(latlng,{pane:'routeMarkers',title,
       icon:L.divIcon({className:route?'route-marker':'route-cluster',html:route?'':String(count),iconSize:[size,size],iconAnchor:[size/2,size/2]})
@@ -258,7 +258,7 @@ function redrawRouteMarkers() {
       const keyboard=event.originalEvent?.type==='keydown';
       if (route) selectPlace(route.place.id,{trail:route.trail,zoom:true,scroll:true,focus:keyboard?'keyboard':true});
       else {
-        map.setView(latlng,Math.min(detailZoom,zoom+1));
+        map.setView(latlng,detailZoom);
         if (keyboard) map.getContainer().focus({preventScroll:true});
       }
     });
