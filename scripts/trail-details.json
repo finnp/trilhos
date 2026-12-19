@@ -135,46 +135,70 @@
       "source": "https://aroucageopark.pt/percursos/s-pedro-velho/"
     }
   },
+  "0106": {
+    "PP10 | Aldeias de Xisto": {
+      "duration": "1 h 45 min",
+      "difficulty": "Easy",
+      "source": "https://www.dareyouspot.com/Routes/Details/201/pp10-aldeias-de-xisto"
+    },
+    "Trilho | Percurso Viver o Douro": {
+      "difficulty": "Easy",
+      "source": "https://www.dareyouspot.com/Routes/Details/224/percurso-viver-o-douro"
+    },
+    "PR1 CPV | Ilha dos Amores": {
+      "duration": "2 h",
+      "difficulty": "Moderate",
+      "source": "https://www.dareyouspot.com/Routes/Details/200/pr1-cpv-ilha-dos-amores"
+    }
+  },
   "0108": {
     "PR1 ETR | Percurso de Salreu": {
       "duration": "2 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.bioria.com/percurso_salreu"
+      "source": "https://www.bioria.com/percurso_salreu",
+      "atlasDifficulty": 1
     },
     "PR2 ETR | Percurso do Rio Jardim": {
       "duration": "1 h",
       "difficulty": "Easy",
-      "source": "https://www.bioria.com/percurso_riojardim"
+      "source": "https://www.bioria.com/percurso_riojardim",
+      "atlasDifficulty": 1
     },
     "PR3 ETR | Percurso do Bocage": {
       "duration": "1 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.bioria.com/percurso_bocage"
+      "source": "https://www.bioria.com/percurso_bocage",
+      "atlasDifficulty": 1
     },
     "PR4 ETR | Percurso do Rio Antuã": {
       "duration": "2 h",
       "difficulty": "Easy",
-      "source": "https://www.bioria.com/percurso_antua"
+      "source": "https://www.bioria.com/percurso_antua",
+      "atlasDifficulty": 1
     },
     "PR5 ETR | Percurso do Rio Gonde": {
       "duration": "1 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.bioria.com/percurso_rio_gonde"
+      "source": "https://www.bioria.com/percurso_rio_gonde",
+      "atlasDifficulty": 1
     },
     "PR6 ETR | Percurso das Ribeiras de Pardilhó": {
       "duration": "1 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.bioria.com/percurso_ribeiras_pardilho"
+      "source": "https://www.bioria.com/percurso_ribeiras_pardilho",
+      "atlasDifficulty": 1
     },
     "PR7 ETR | Percurso das Ribeiras de Veiros": {
       "duration": "2 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.bioria.com/percurso_ribeiras_veiros"
+      "source": "https://www.bioria.com/percurso_ribeiras_veiros",
+      "atlasDifficulty": 1
     },
     "PR8 ETR | Percurso de Fermelã": {
       "duration": "3 h",
       "difficulty": "Easy",
-      "source": "https://www.bioria.com/percurso_fermela"
+      "source": "https://www.bioria.com/percurso_fermela",
+      "atlasDifficulty": 1
     }
   },
   "0109": {
@@ -187,27 +211,32 @@
     "P1 | Percurso do Canal da Murtosa": {
       "duration": "2 h–2 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.cm-murtosa.pt/pages/1002#faq-0"
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-0",
+      "atlasDifficulty": 1
     },
     "P2 | Percurso dos Campos da Ria": {
       "duration": "3 h–3 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.cm-murtosa.pt/pages/1002#faq-1"
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-1",
+      "atlasDifficulty": 1
     },
     "P3 | Percurso entre a Ria e o Mar – Torreira": {
       "duration": "1 h 30 min–2 h",
       "difficulty": "Easy",
-      "source": "https://www.cm-murtosa.pt/pages/1002#faq-2"
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-2",
+      "atlasDifficulty": 1
     },
     "P4 | Percurso Natural e Cultural do Bunheiro": {
       "duration": "2 h–2 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.cm-murtosa.pt/pages/1002#faq-3"
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-3",
+      "atlasDifficulty": 1
     },
     "P5 | Percurso Urbano Pardelhas–Monte": {
       "duration": "2 h–2 h 30 min",
       "difficulty": "Easy",
-      "source": "https://www.cm-murtosa.pt/pages/1002#faq-4"
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-4",
+      "atlasDifficulty": 1
     }
   },
   "0113": {
@@ -324,6 +353,58 @@
       "source": "https://www.visitmertola.pt/wp-content/uploads/2022/02/MTL-PR1-PT-ES-HR.pdf"
     }
   },
+  "0302": {
+    "PR1 BCL | Pelos caminhos da Chã de Arefe": {
+      "duration": "3 h",
+      "difficulty": "Somewhat difficult",
+      "source": "https://www.cm-barcelos.pt/items/pr1-bcl-pelos-caminhos-da-cha-de-arefe/"
+    },
+    "PR2 BCL | No Trilho do monte D’Assaia às terras de D. António Barroso": {
+      "duration": "4 h",
+      "difficulty": "Difficult",
+      "source": "https://www.cm-barcelos.pt/items/pr2-bcl-no-trilho-do-monte-dassaia-as-terras-de-d-antonio-barroso/"
+    },
+    "PR3 BCL | Pelos trilhos do Monte do Facho": {
+      "duration": "3 h 30 min",
+      "difficulty": "Somewhat difficult",
+      "source": "https://cm-barcelos.pt/items/pr3-bcl-pelos-trilhos-do-monte-do-facho/"
+    },
+    "PR4 BCL | Trilho das Poças": {
+      "duration": "3 h",
+      "difficulty": "Easy",
+      "source": "https://www.cm-barcelos.pt/items/pr4-bcl-trilho-das-pocas/"
+    },
+    "PR5 BCL | No trilho da Sra. da Consolação às Margens do Cávado": {
+      "duration": "3 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.cm-barcelos.pt/items/pr5-bcl-no-trilho-da-sra-da-consolacao-as-margens-do-cavado/"
+    },
+    "PR6 BCL | No Trilho do Monte da Franqueira": {
+      "duration": "3 h 30 min",
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-barcelos.pt/items/pr6-bcl-no-trilho-do-monte-da-franqueira/"
+    },
+    "PR7 BCL | No Trilho do Penedo do Ladrão pelas lagoas de Enxate": {
+      "duration": "3 h 30 min",
+      "difficulty": "Difícil (Nível IV)",
+      "source": "https://www.cm-barcelos.pt/items/pr7-bcl-no-trilho-do-penedo-do-ladrao-pelas-lagoas-de-enxate/"
+    },
+    "PR8 BCL | No trilho do monte de S. Gonçalo": {
+      "duration": "4 h 30 min",
+      "difficulty": "Muito difícil (Nível V)",
+      "source": "https://www.cm-barcelos.pt/items/pr8-bcl-no-trilho-do-monte-de-s-goncalo/"
+    },
+    "PR9 BCL | Pelo trilho do Monte d’Assaia à Veiga do rio Este": {
+      "duration": "3 h 30 min",
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-barcelos.pt/items/pr9-bcl-pelo-trilho-do-monte-dassaia-a-veiga-do-este/"
+    },
+    "PR10 BCL | Entre Vinhas": {
+      "duration": "3 h 30 min",
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-barcelos.pt/wp-content/uploads/2024/07/Brochura-PR10-BCL-Entre-Vinhas.pdf"
+    }
+  },
   "0310": {
     "PR10TBR | Trilho da Preguiça": {
       "itinerary": {
@@ -332,6 +413,38 @@
         "officialUrl": "https://natural.pt/protected-areas/parque-nacional-peneda-geres/pathways/trilho-preguica-ecologia-carvalhal?locale=pt"
       },
       "source": "https://natural.pt/protected-areas/parque-nacional-peneda-geres/pathways/trilho-preguica-ecologia-carvalhal?locale=pt"
+    }
+  },
+  "0312": {
+    "PR1 VNF | Portas da Vila": {
+      "duration": "5 h",
+      "difficulty": "4/5",
+      "source": "https://www.famalicao.pt/visite-nos/roteiros/famalicao-trilhos/portas-da-vila"
+    },
+    "PR2 VNF | Vale do Este": {
+      "duration": "4 h",
+      "difficulty": "3/5",
+      "source": "https://www.famalicao.pt/visite-nos/roteiros/famalicao-trilhos/vale-do-este"
+    },
+    "PR3 VNF | Caminhos do Ave": {
+      "duration": "5 h",
+      "difficulty": "4/5",
+      "source": "https://www.famalicao.pt/visite-nos/roteiros/famalicao-trilhos/caminhos-do-ave"
+    },
+    "PR4 VNF | Caminhando no Médio Este": {
+      "duration": "4 h 30 min",
+      "difficulty": "4/5",
+      "source": "https://www.famalicao.pt/visite-nos/roteiros/famalicao-trilhos/caminhando-no-medio-este"
+    },
+    "PR5 VNF | Rota do Celeiro": {
+      "duration": "4 h",
+      "difficulty": "3/5",
+      "source": "https://www.famalicao.pt/visite-nos/roteiros/famalicao-trilhos/rota-do-celeiro"
+    },
+    "PR6 VNF | Caminhando pelas Origens": {
+      "duration": "3 h 30 min",
+      "difficulty": "3/5",
+      "source": "https://www.famalicao.pt/visite-nos/roteiros/famalicao-trilhos/caminhando-pelas-origens"
     }
   },
   "0405": {

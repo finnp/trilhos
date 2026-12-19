@@ -515,7 +515,7 @@ function trailFacts(trail,full=false) {
   const list=el('dl',full?'overview-facts':'guide-facts');
   const fields=[['Walking time',details.duration,details.source]];
   const gradeSource=details.difficultySource || details.source;
-  const level=atlasDifficulty(details.difficulty);
+  const level=details.atlasDifficulty ?? atlasDifficulty(details.difficulty);
   if (level) fields.push(['Atlas difficulty',level+'/5 · '+difficultyScale[level-1].label,full ? null : gradeSource]);
   if (full || !level) fields.push(['Guide rating',details.difficulty,gradeSource]);
   if (full) fields.unshift(['Distance',trail.distance && trail.distance+' km'],['Route type',trail.form]);
