@@ -29,13 +29,14 @@
     <button class="about" id="about"><svg><use href="#i-book"/></svg><span class="desktop-about">About the data</span><span class="mobile-about">Data</span></button>
   </header>
   <main class="workspace">
-    <section class="map-area" aria-label="Interactive municipality map">
+    <section class="map-area" aria-label="Interactive trail map">
       <div id="map" aria-label="Map of mainland Portugal"></div>
       <div class="controls">
         <div class="zoom-group"><button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button><button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button></div>
         <button id="fit" aria-label="Fit mainland Portugal" title="Fit mainland Portugal"><svg><use href="#i-fit"/></svg></button>
       </div>
-      <aside class="legend" id="map-legend" aria-label="Map legend"><div class="legend-title" id="legend-title">Trails per municipality</div><div id="legend-scale"></div>
+      <aside class="legend" id="map-legend" aria-label="Map legend"><div class="legend-title" id="legend-title">Mapped trails</div>
+        <div id="route-key"><span><i class="cluster-key-icon" aria-hidden="true">12</i>Nearby trails</span><span><i class="marker-key-icon" aria-hidden="true"></i>Individual trail</span></div>
         <div id="track-key" hidden><span class="boundary">Concelho boundary</span><span id="gpx-key" hidden>GPS track</span><span class="approximate" hidden>Approximate</span></div>
       </aside>
       <span class="map-credit" id="atlas-credit">DGT · Natural Earth · Mapzen</span>
@@ -46,7 +47,7 @@
         <div class="intro">
           <div class="eyebrow"><span class="route-mark" aria-hidden="true"></span>Pequenas Rotas</div>
           <h1>Trail explorer</h1>
-          <p>Select a municipality to explore its short walking routes.</p>
+          <p>Zoom in on trail clusters or select a municipality to explore its walks.</p>
           <div class="stats" aria-live="polite" aria-atomic="true"><div><strong id="active-total"></strong><span id="active-caption">Trails in the atlas</span></div><div><strong id="area-total"></strong><span>Municipalities with trails</span></div></div>
         </div>
         <div class="directory-tools">
@@ -69,7 +70,7 @@
     <h3>Which trails are counted?</h3>
     <p>The atlas covers mainland PR and PRC routes, plus local walking trails published by municipalities, parishes and parks. A trail and its variants count once and share an overview. Choose a route option there to see its distance, guide and available track. Shared routes count once in the mainland total. Former and unavailable routes appear separately.</p>
     <p>The circular filter includes a trail when its source describes at least one listed option as circular.</p>
-    <p>Select a trail in the sidebar or on the map to open its overview. At zoom level 11, shaded terrain and available GPS tracks appear. Thin purple lines mark concelho boundaries. In Lousã, dashed lines mark the approximate paths of PR11–PR13 traced from the parish map.</p>
+    <p>At a distance, numbered markers group nearby trails with mapped GPS tracks. Select a cluster to zoom in or an individual marker to open its trail overview. At zoom level 11, shaded terrain and available GPS tracks appear. Thin purple lines mark clickable concelho boundaries. In Lousã, dashed lines mark the approximate paths of PR11–PR13 traced from the parish map.</p>
     <h3>How is trail difficulty scored?</h3>
     <p>The atlas grades are 1 Very easy, 2 Easy, 3 Medium, 4 Difficult and 5 Very difficult. FCMP levels I–V map directly to 1–5. For other numbered scales we match the two endpoints and round to the nearest atlas grade. A guide’s 2/3 becomes 3/5.</p>
     <p>On a low-to-high scale, Low is 1, Low to moderate is 2, Moderate is 3, Moderate to high is 4 and High is 5. Each rated trail’s overview shows the guide rating alongside the atlas grade.</p>

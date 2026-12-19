@@ -10,11 +10,11 @@ const el = (tag, cls, content) => {
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const byName = (a,b) => a.localeCompare(b, 'pt', {numeric:true, sensitivity:'base'});
 const bins = [
-  {min:0,label:'0',color:'#e4e3d6'},
-  {min:1,label:'1–3',color:'#cedaa4'},
-  {min:4,label:'4–7',color:'#a1bc86'},
-  {min:8,label:'8–14',color:'#719976'},
-  {min:15,label:'15+',color:'#3e7055'}
+  {min:0,color:'#e4e3d6'},
+  {min:1,color:'#cedaa4'},
+  {min:4,color:'#a1bc86'},
+  {min:8,color:'#719976'},
+  {min:15,color:'#3e7055'}
 ];
 const tint = count => bins.findLast(bin => count >= bin.min).color;
 const features = ATLAS.features;
@@ -83,33 +83,26 @@ function matchingGroups(place,status='listed') {
 function trailCountLabel(n) {
   return n+' '+(circularOnly.checked ? 'circular ' : '')+plural(n);
 }
+function routeIdentity({main:t}) {
+  return t.sharedRoute ? 'shared:'+t.sharedRoute : t.relation ? 'relation:'+t.relation : [normalize(t.code),normalize(t.name),t.form || ''].join('|');
+}
 function refreshCounts() {
   const nationalRoutes=new Set();
   for (const p of places) {
     const active=matchingGroups(p);
     counts.set(p.id,active.length);
     // Shared routes count once nationally and once in each participating municipality.
-    for (const {main:t} of active) {
-      nationalRoutes.add(t.sharedRoute ? 'shared:'+t.sharedRoute : t.relation ? 'relation:'+t.relation : [normalize(t.code),normalize(t.name),t.form || ''].join('|'));
-    }
+    for (const group of active) nationalRoutes.add(routeIdentity(group));
   }
   $('active-total').textContent=formatCount(nationalRoutes.size);
   $('area-total').textContent=formatCount(places.filter(p=>counts.get(p.id)>0).length);
   $('active-caption').textContent=circularOnly.checked ? 'Circular trails' : 'Trails in the atlas';
-  $('legend-title').textContent=circularOnly.checked ? 'Circular trails per municipality' : 'Trails per municipality';
+  $('legend-title').textContent=circularOnly.checked ? 'Mapped circular trails' : 'Mapped trails';
 }
 refreshCounts();
 $('wiki-source').href = ATLAS.wiki;
 $('snapshot').dateTime = ATLAS.date;
 $('snapshot').textContent = new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(ATLAS.date));
-for (const bin of bins) {
-  const item = el('div','legend-bin');
-  const swatch = el('i');
-  swatch.style.backgroundColor = bin.color;
-  item.append(swatch,document.createTextNode(bin.label));
-  $('legend-scale').append(item);
-}
-
 const map = L.map('map', {
   zoomControl:false, attributionControl:false,
   minZoom:5,maxZoom:17, maxBounds:[[30,-20],[48,4]], maxBoundsViscosity:.85
@@ -130,6 +123,7 @@ pane('trackCasings',435);
 pane('trackLines',440);
 pane('trackHits',445);
 pane('labels',450);
+pane('routeMarkers',455);
 L.geoJSON(ATLAS.land.map(geometry=>({type:'Feature',geometry})),{
   pane:'land',interactive:false,style:{stroke:true,color:'#b7baa4',weight:.65,fill:true,fillColor:'#e9e9d9',fillOpacity:1}
 }).addTo(map);
@@ -156,26 +150,21 @@ const layers = new Map();
 function style(place) {
   const picked = place.id===selected, over = place.id===hover;
   return {
-    color:picked?'#93472d':over?'#293e2a':'#738671',
+    color:picked?'#93472d':over?'#293e2a':'#83768a',
     weight:picked?3:over?2:1,opacity:picked || over?1:.86,
-    fillColor:picked?'#e7b779':tint(counts.get(place.id)),fillOpacity:1
+    fillColor:picked?'#e7b779':'#e5e9d8',fillOpacity:1
   };
 }
 function restyle(id) {
   if (layers.has(id)) layers.get(id).setStyle(style(byId.get(id)));
 }
-const municipalities = L.geoJSON(features,{
+L.geoJSON(features,{
   pane:'municipalities',
   style:f=>style(f.properties),
   onEachFeature(f,layer) {
     const p=f.properties;
     layers.set(p.id,layer);
-    layer.bindTooltip(()=>{
-      const tip=el('div',null,p.name), n=counts.get(p.id);
-      const empty=circularOnly.checked ? 'No circular trails listed' : 'No trails counted';
-      tip.append(el('span',null,n ? trailCountLabel(n) : empty));
-      return tip;
-    },{className:'trail-tip municipality-tip',sticky:true,direction:'top',opacity:1});
+    layer.bindTooltip(()=>el('div',null,p.name),{className:'trail-tip municipality-tip',sticky:true,direction:'top',opacity:1});
     layer.on({
       mouseover() { hover=p.id;restyle(p.id);if(!selected)layer.bringToFront(); },
       mouseout() { hover=null;restyle(p.id); },
@@ -191,9 +180,95 @@ const trackLoads=new Map();
 const failedTracks=new Set();
 let activeTrack=null;
 
+function trailRecord(records,trail) {
+  return records[trail.code+' | '+trail.name] || records[trail.code];
+}
+
+const routeMarkerLayer=L.layerGroup().addTo(map);
+const clustersByZoom=new Map();
+let markerZoom=null;
+
+function clusterRoutes(routes,zoom) {
+  const radius=46;
+  const clusters=[];
+  for (const route of routes) {
+    let cluster={...route,point:map.project(route.latlng,zoom)};
+    // Merge nearby clusters until their marker centres are separated by the radius.
+    while (true) {
+      let nearest=-1, distance=radius;
+      for (let i=0;i<clusters.length;i++) {
+        const gap=cluster.point.distanceTo(clusters[i].point);
+        if (gap<distance) { nearest=i;distance=gap; }
+      }
+      if (nearest===-1) break;
+      const other=clusters.splice(nearest,1)[0];
+      const count=cluster.count+other.count;
+      const point=cluster.point.multiplyBy(cluster.count).add(other.point.multiplyBy(other.count)).divideBy(count);
+      cluster={point,count,latlng:map.unproject(point,zoom)};
+    }
+    clusters.push(cluster);
+  }
+  return clusters;
+}
+
+function refreshRouteClusters() {
+  const routes=new Map();
+  for (const place of places) {
+    const points=window.ATLAS_TRACK_POINTS[place.id];
+    if (!points) continue;
+    for (const group of matchingGroups(place)) {
+      const identity=routeIdentity(group);
+      if (routes.has(identity)) continue;
+      const trail=group.options.find(t=>t.status==='listed' && (!circularOnly.checked || t.form==='Circular') && trailRecord(points,t));
+      if (trail) routes.set(identity,{latlng:L.latLng(trailRecord(points,trail)),count:1,route:{place,trail}});
+    }
+  }
+  // Build from the most detailed marker zoom so clusters only merge as zoom decreases.
+  let clusters=[...routes.values()];
+  for (let zoom=detailZoom-1;zoom>=map.getMinZoom();zoom--) {
+    clusters=clusterRoutes(clusters,zoom);
+    clustersByZoom.set(zoom,clusters);
+  }
+  markerZoom=null;
+}
+
+function redrawRouteMarkers() {
+  const zoom=map.getZoom();
+  if (markerZoom===zoom) return;
+  markerZoom=zoom;
+  routeMarkerLayer.clearLayers();
+  if (zoom>=detailZoom) return;
+  for (const {latlng,count,route} of clustersByZoom.get(Math.floor(zoom))) {
+    const title=route ? routeCode(route.trail)+' · '+route.trail.name : trailCountLabel(count)+' · Zoom in';
+    const size=route ? 20 : count<10 ? 32 : count<100 ? 38 : 44;
+    const marker=L.marker(latlng,{pane:'routeMarkers',title,
+      icon:L.divIcon({className:route?'route-marker':'route-cluster',html:route?'':String(count),iconSize:[size,size],iconAnchor:[size/2,size/2]})
+    });
+    marker.on('add',()=>{
+      const icon=marker.getElement();
+      icon.setAttribute('aria-label',title);
+      icon.addEventListener('keydown',event=>{
+        if (event.key!=='Enter' && event.key!==' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        marker.fire('click',{originalEvent:event});
+      });
+    });
+    marker.on('click',event=>{
+      const keyboard=event.originalEvent?.type==='keydown';
+      if (route) selectPlace(route.place.id,{trail:route.trail,zoom:true,scroll:true,focus:keyboard?'keyboard':true});
+      else {
+        map.setView(latlng,Math.min(detailZoom,zoom+1));
+        if (keyboard) map.getContainer().focus({preventScroll:true});
+      }
+    });
+    marker.addTo(routeMarkerLayer);
+  }
+}
+
 function registerTracks(place,records) {
   for (const trail of place.trails) {
-    const record=records[trail.code+' | '+trail.name] || records[trail.code];
+    const record=trailRecord(records,trail);
     if (!record) continue;
     const family=Number(routeCode(trail).match(/\d+/)?.[0] || 1);
     const color=trackColors[(family-1)%trackColors.length] || trackColors[0];
@@ -301,10 +376,11 @@ function redrawLabels() {
   labelLayer.clearLayers();
   const zoom=map.getZoom();
   const terrainView=map.hasLayer(terrain);
+  redrawRouteMarkers();
   const visibleTracks=!terrainView ? [] : [...tracks.values()].filter(track=>
     map.hasLayer(track.group) && map.getBounds().intersects(track.line.getBounds()));
   $('legend-title').hidden=terrainView;
-  $('legend-scale').hidden=terrainView;
+  $('route-key').hidden=terrainView;
   $('track-key').hidden=!terrainView;
   $('gpx-key').hidden=!visibleTracks.length;
   $('track-key').querySelector('.approximate').hidden=!visibleTracks.some(track=>track.record.approximate);
@@ -312,19 +388,6 @@ function redrawLabels() {
     for (const [name,lat,lng,min] of placesOnMap) if (zoom>=min) label([lat,lng],name,'city-label',[5,8],name.length*7+18);
     if (!mobile.matches) label([39.3,-10.63],'Atlantic Ocean','sea-label',[58,6],122);
     label([40.05,-5.7],'SPAIN','land-label',[33,5],72);
-  } else if (!terrainView) {
-    const bounds=map.getBounds();
-    for (const [id,layer] of layers) {
-      const count=counts.get(id);
-      if (count===0) continue;
-      const rect=layer.getBounds();
-      if (!bounds.intersects(rect)) continue;
-      const centre=layer.getCenter();
-      if (!bounds.contains(centre)) continue;
-      const span=map.latLngToLayerPoint(rect.getNorthEast()).subtract(map.latLngToLayerPoint(rect.getSouthWest()));
-      if (Math.abs(span.x)<18 || Math.abs(span.y)<15) continue;
-      label(centre,String(count),'count-label',[10,10],20);
-    }
   }
   $('zoom-in').disabled=zoom>=map.getMaxZoom();
   $('zoom-out').disabled=zoom<=map.getMinZoom();
@@ -334,6 +397,7 @@ function home() {
   map.fitBounds([[36.96,-9.52],[42.155,-6.17]],{padding:pad,animate:false});
 }
 map.on('moveend',redrawLabels);
+refreshRouteClusters();
 home();
 $('zoom-in').onclick=()=>map.zoomIn();
 $('zoom-out').onclick=()=>map.zoomOut();
@@ -373,8 +437,7 @@ $('query').oninput=renderDirectory;
 $('sort').onchange=renderDirectory;
 circularOnly.onchange=()=>{
   refreshCounts();
-  municipalities.setStyle(f=>style(f.properties));
-  if (hover) layers.get(hover).getTooltip().update();
+  refreshRouteClusters();
   updateTrackLayers();
   redrawLabels();
   renderDirectory();

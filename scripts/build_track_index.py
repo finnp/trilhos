@@ -1,4 +1,4 @@
-"""Validate the atlas's offline track bundles and index their geographic bounds."""
+"""Validate offline track bundles and index their bounds and route marker positions."""
 
 import json
 from pathlib import Path
@@ -59,17 +59,22 @@ def write_script(path, content):
             temporary.unlink(missing_ok=True)
 
 
-def write_index(index):
+def write_index(index, points):
     data = json.dumps(index, sort_keys=True, separators=(',', ':'))
-    write_script(TRACKS / 'index.js', 'window.ATLAS_TRACK_INDEX = ' + data + ';\n')
+    markers = json.dumps(points, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    write_script(TRACKS / 'index.js', 'window.ATLAS_TRACK_INDEX = ' + data + ';\n'
+                 + 'window.ATLAS_TRACK_POINTS = ' + markers + ';\n')
 
 
 def build():
     places = atlas_trails()
     index = {}
+    points = {}
     for path in sorted(TRACKS.glob('[0-9][0-9][0-9][0-9].js')):
-        index[path.stem] = bundle_bounds(read_bundle(path), places[path.stem], path.stem)
-    write_index(index)
+        records = read_bundle(path)
+        index[path.stem] = bundle_bounds(records, places[path.stem], path.stem)
+        points[path.stem] = {key: record['parts'][0][0] for key, record in records.items()}
+    write_index(index, points)
 
 
 if __name__ == '__main__':
