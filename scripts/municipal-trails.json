@@ -936,33 +936,43 @@
       "code": "PR1 CRZ",
       "name": "Trilho São Lourenço",
       "distance": "12.0",
-      "officialUrl": "https://geocatalogo.icnf.pt/catalogo_tema6.html"
+      "officialUrl": "https://valedotua.pt/lista/pr1-crz-trilho-de-s-lourenco-a-derivacao-para-a-estacao-de-sao-lourenco-encontra-se-temporariamente-fechada-por-razoes-de-seguranca-devido-a-obras/",
+      "form": "Circular"
     },
     {
       "code": "PR3 CRZ",
       "name": "Trilho de Foz-Tua",
       "officialUrl": "https://valedotua.pt/lista/trilho-de-foz-tua-pr3-crz/",
-      "distance": "3.5"
+      "distance": "3.5",
+      "form": "Circular"
     },
     {
       "code": "PR2 CRZ",
       "name": "Trilho do Castelo",
-      "officialUrl": "https://www.arcgis.com/home/webmap/viewer.html?webmap=95786a5f90c34d2a8c03e23d4f8e8710"
+      "officialUrl": "https://www.cm-murca.pt/cmmurca2020/uploads/writer_file/document/813/guia_natureza_pt.pdf#page=32",
+      "distance": "5.5",
+      "form": "Circular"
     },
     {
       "code": "PR1 CRZ",
       "name": "Trilho de Linhares",
-      "officialUrl": "https://www.arcgis.com/home/webmap/viewer.html?webmap=95786a5f90c34d2a8c03e23d4f8e8710"
+      "officialUrl": "https://www.walkingportugal.com/z_distritos_portugal/Braganca/Carrazeda_de_Ansiaes/CRZ_pr1_trilho_de_linhares_folheto.pdf",
+      "distance": "4.9",
+      "form": "Circular"
     },
     {
       "code": "PR4 CRZ",
       "name": "Trilho da Fraga das Ferraduras",
-      "officialUrl": "https://www.arcgis.com/home/webmap/viewer.html?webmap=95786a5f90c34d2a8c03e23d4f8e8710"
+      "officialUrl": "https://www.cm-murca.pt/cmmurca2020/uploads/writer_file/document/813/guia_natureza_pt.pdf#page=32",
+      "distance": "12.7",
+      "form": "Circular"
     },
     {
       "code": "PR5 CRZ",
       "name": "Trilho de Vilarinho da Castanheira",
-      "officialUrl": "https://www.arcgis.com/home/webmap/viewer.html?webmap=95786a5f90c34d2a8c03e23d4f8e8710"
+      "officialUrl": "https://www.cm-murca.pt/cmmurca2020/uploads/writer_file/document/813/guia_natureza_pt.pdf#page=32",
+      "distance": "10.3",
+      "form": "Circular"
     },
     {
       "code": "PR5 CRZ",
