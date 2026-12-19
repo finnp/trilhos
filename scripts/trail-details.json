@@ -141,10 +141,35 @@
       "difficulty": "Easy",
       "source": "https://www.bioria.com/percurso_salreu"
     },
+    "PR2 ETR | Percurso do Rio Jardim": {
+      "duration": "1 h",
+      "difficulty": "Easy",
+      "source": "https://www.bioria.com/percurso_riojardim"
+    },
+    "PR3 ETR | Percurso do Bocage": {
+      "duration": "1 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.bioria.com/percurso_bocage"
+    },
     "PR4 ETR | Percurso do Rio Antuã": {
       "duration": "2 h",
       "difficulty": "Easy",
       "source": "https://www.bioria.com/percurso_antua"
+    },
+    "PR5 ETR | Percurso do Rio Gonde": {
+      "duration": "1 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.bioria.com/percurso_rio_gonde"
+    },
+    "PR6 ETR | Percurso das Ribeiras de Pardilhó": {
+      "duration": "1 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.bioria.com/percurso_ribeiras_pardilho"
+    },
+    "PR7 ETR | Percurso das Ribeiras de Veiros": {
+      "duration": "2 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.bioria.com/percurso_ribeiras_veiros"
     },
     "PR8 ETR | Percurso de Fermelã": {
       "duration": "3 h",
@@ -156,6 +181,33 @@
     "PR1SMF | Trilho do Rio Uíma": {
       "difficulty": "MIDE: 1/1/1/1",
       "source": "https://cm-feira.pt/rio-u%C3%ADma-caldas-de-s.-jorge"
+    }
+  },
+  "0112": {
+    "P1 | Percurso do Canal da Murtosa": {
+      "duration": "2 h–2 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-0"
+    },
+    "P2 | Percurso dos Campos da Ria": {
+      "duration": "3 h–3 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-1"
+    },
+    "P3 | Percurso entre a Ria e o Mar – Torreira": {
+      "duration": "1 h 30 min–2 h",
+      "difficulty": "Easy",
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-2"
+    },
+    "P4 | Percurso Natural e Cultural do Bunheiro": {
+      "duration": "2 h–2 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-3"
+    },
+    "P5 | Percurso Urbano Pardelhas–Monte": {
+      "duration": "2 h–2 h 30 min",
+      "difficulty": "Easy",
+      "source": "https://www.cm-murtosa.pt/pages/1002#faq-4"
     }
   },
   "0113": {
