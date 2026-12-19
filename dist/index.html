@@ -53,7 +53,14 @@
         <div class="directory-tools">
           <div class="section-title"><h2>Municipalities</h2><select id="sort" aria-label="Sort municipalities"><option value="count">Most trails</option><option value="name">Name A–Z</option></select></div>
           <label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="Find a municipality…" aria-label="Find a municipality or district"></label>
-          <div id="browse-filter"><label class="route-filter" id="route-filter"><input type="checkbox" id="circular-only" autocomplete="off">Circular routes only</label></div>
+          <div id="browse-filter">
+            <div id="route-filter">
+              <select id="difficulty" aria-label="Trail difficulty" autocomplete="off">
+                <option value="">All difficulties</option>
+              </select>
+              <label class="route-filter"><input type="checkbox" id="circular-only" autocomplete="off">Circular only</label>
+            </div>
+          </div>
         </div>
         <div class="directory-scroll" id="places"></div>
       </section>
@@ -69,7 +76,7 @@
     <h2 id="dialog-title">About the data</h2>
     <h3>Which trails are counted?</h3>
     <p>The atlas covers mainland PR and PRC routes, plus local walking trails published by municipalities, parishes and parks. A trail and its variants count once and share an overview. Choose a route option there to see its distance, guide and available track. Shared routes count once in the mainland total. Former and unavailable routes appear separately.</p>
-    <p>The circular filter includes a trail when its source describes at least one listed option as circular.</p>
+    <p>Filter by atlas difficulty or choose Unrated for routes without an atlas grade. When Circular only is also selected, the same route option must match both filters.</p>
     <p>At a distance, numbered markers group nearby trails with mapped GPS tracks. Select a cluster to jump to its detailed map or an individual marker to open its trail overview. At zoom level 11, shaded terrain and available GPS tracks appear. Thin purple lines mark clickable concelho boundaries. In Lousã, dashed lines mark the approximate paths of PR11–PR13 traced from the parish map.</p>
     <h3>How is trail difficulty scored?</h3>
     <p>The atlas grades are 1 Very easy, 2 Easy, 3 Medium, 4 Difficult and 5 Very difficult. FCMP levels I–V map directly to 1–5. For other numbered scales we match the two endpoints and round to the nearest atlas grade. A guide’s 2/3 becomes 3/5.</p>

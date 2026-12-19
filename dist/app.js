@@ -24,6 +24,19 @@ const groupForTrail=new Map();
 const groupsByPlace=new Map(places.map(p=>[p.id,groupTrails(p.trails)]));
 const counts = new Map();
 const circularOnly = $('circular-only');
+const difficultyScale=[
+  {label:'Very easy',grades:['muito facil','low','baixo','baixa']},
+  {label:'Easy',grades:['facil','low to moderate','medio/baixo','media/baixa','baixo/medio','baixa/media']},
+  {label:'Medium',grades:['algo dificil','somewhat difficult','moderate','medio','media','moderado','moderada']},
+  {label:'Difficult',grades:['dificil','hard','moderate to high','medio/alto','media/alta']},
+  {label:'Very difficult',grades:['muito dificil','very hard','high','alto','alta']}
+];
+const fcmpLevels=['i','ii','iii','iv','v'];
+
+const difficulty=$('difficulty');
+difficultyScale.forEach(({label},i)=>difficulty.add(new Option((i+1)+' · '+label,String(i+1))));
+difficulty.add(new Option('Unrated','unrated'));
+
 const formatCount = n => n.toLocaleString('en-GB');
 const plural = n => n === 1 ? 'trail' : 'trails';
 const mobile = window.matchMedia('(max-width:740px)');
@@ -73,8 +86,12 @@ function groupTrails(trails) {
   }
   return [...groups.values()];
 }
+function matchesFilters(trail) {
+  if (circularOnly.checked && trail.form!=='Circular') return false;
+  return !difficulty.value || difficulty.value===String(trailDifficulty(trail) ?? 'unrated');
+}
 function listOption(group) {
-  const options=circularOnly.checked ? group.options.filter(t=>t.form==='Circular') : group.options;
+  const options=circularOnly.checked || difficulty.value ? group.options.filter(matchesFilters) : group.options;
   return options.find(t=>t.status==='listed') || options[0];
 }
 function matchingGroups(place,status='listed') {
@@ -96,7 +113,7 @@ function refreshCounts() {
   }
   $('active-total').textContent=formatCount(nationalRoutes.size);
   $('area-total').textContent=formatCount(places.filter(p=>counts.get(p.id)>0).length);
-  $('active-caption').textContent=circularOnly.checked ? 'Circular trails' : 'Trails in the atlas';
+  $('active-caption').textContent=difficulty.value ? 'Matching trails' : circularOnly.checked ? 'Circular trails' : 'Trails in the atlas';
   $('legend-title').textContent=circularOnly.checked ? 'Mapped circular trails' : 'Mapped trails';
 }
 refreshCounts();
@@ -219,7 +236,7 @@ function refreshRouteClusters() {
     for (const group of matchingGroups(place)) {
       const identity=routeIdentity(group);
       if (routes.has(identity)) continue;
-      const trail=group.options.find(t=>t.status==='listed' && (!circularOnly.checked || t.form==='Circular') && trailRecord(points,t));
+      const trail=group.options.find(t=>t.status==='listed' && matchesFilters(t) && trailRecord(points,t));
       if (trail) routes.set(identity,{latlng:L.latLng(trailRecord(points,trail)),count:1,route:{place,trail}});
     }
   }
@@ -343,7 +360,7 @@ function updateTrackLayers() {
   }
   for (const {trail,group,line} of tracks.values()) {
     const show=detailed && bounds.intersects(line.getBounds()) &&
-      (trail===selectedTrail || (trail.status==='listed' && (!circularOnly.checked || trail.form==='Circular')));
+      (trail===selectedTrail || (trail.status==='listed' && matchesFilters(trail)));
     if (show && !map.hasLayer(group)) group.addTo(map);
     if (!show && map.hasLayer(group)) group.remove();
   }
@@ -409,7 +426,8 @@ new ResizeObserver(()=>{
 
 function renderDirectory() {
   const term=normalize($('query').value.trim());
-  const filtered=places.filter(p=>(!circularOnly.checked || counts.get(p.id)>0) && normalize(p.name+' '+p.district).includes(term));
+  const filtering=circularOnly.checked || difficulty.value;
+  const filtered=places.filter(p=>(!filtering || counts.get(p.id)>0) && normalize(p.name+' '+p.district).includes(term));
   const order=$('sort').value;
   filtered.sort((a,b)=>(order==='count' ? counts.get(b.id)-counts.get(a.id) : 0) || byName(a.name,b.name));
   const fragment=document.createDocumentFragment();
@@ -435,7 +453,7 @@ $('places').onclick=event=>{
 };
 $('query').oninput=renderDirectory;
 $('sort').onchange=renderDirectory;
-circularOnly.onchange=()=>{
+$('route-filter').onchange=()=>{
   refreshCounts();
   refreshRouteClusters();
   updateTrackLayers();
@@ -482,15 +500,6 @@ function osmIndicator(trail,label='OSM') {
   return indicator;
 }
 
-const difficultyScale=[
-  {label:'Very easy',grades:['muito facil','low','baixo','baixa']},
-  {label:'Easy',grades:['facil','low to moderate','medio/baixo','media/baixa','baixo/medio','baixa/media']},
-  {label:'Medium',grades:['algo dificil','somewhat difficult','moderate','medio','media','moderado','moderada']},
-  {label:'Difficult',grades:['dificil','hard','moderate to high','medio/alto','media/alta']},
-  {label:'Very difficult',grades:['muito dificil','very hard','high','alto','alta']}
-];
-const fcmpLevels=['i','ii','iii','iv','v'];
-
 function atlasDifficulty(grade) {
   if (!grade) return null;
   const text=normalize(String(grade)).trim();
@@ -510,12 +519,16 @@ function atlasDifficulty(grade) {
   return index===-1 ? null : index+1;
 }
 
+function trailDifficulty(trail) {
+  const details=trail.guideDetails;
+  return details?.atlasDifficulty ?? atlasDifficulty(details?.difficulty);
+}
 function trailFacts(trail,full=false) {
   const details=trail.guideDetails || {};
   const list=el('dl',full?'overview-facts':'guide-facts');
   const fields=[['Walking time',details.duration,details.source]];
   const gradeSource=details.difficultySource || details.source;
-  const level=details.atlasDifficulty ?? atlasDifficulty(details.difficulty);
+  const level=trailDifficulty(trail);
   if (level) fields.push(['Atlas difficulty',level+'/5 · '+difficultyScale[level-1].label,full ? null : gradeSource]);
   if (full || !level) fields.push(['Guide rating',details.difficulty,gradeSource]);
   if (full) fields.unshift(['Distance',trail.distance && trail.distance+' km'],['Route type',trail.form]);
@@ -682,7 +695,8 @@ function renderDetail(p) {
   if (active.length) content.append(trailList(p,active));
   else {
     let message='The atlas has no trails listed for this municipality.';
-    if (circularOnly.checked) message='No trails in this count are marked circular.';
+    if (difficulty.value) message='No listed trails match these filters.';
+    else if (circularOnly.checked) message='No trails in this count are marked circular.';
     else if (closed.length) message='Every listed route here is flagged unavailable.';
     content.append(el('p','empty no-trails',message));
   }
