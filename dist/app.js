@@ -431,7 +431,8 @@ const fcmpLevels=['i','ii','iii','iv','v'];
 function atlasDifficulty(grade) {
   if (!grade) return null;
   const text=normalize(String(grade)).trim();
-  const fraction=text.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (/^mide:\s*1\s*\/\s*1\s*\/\s*1\s*\/\s*1$/.test(text)) return 1;
+  const fraction=text.match(/^(\d+)\s*\/\s*(\d+)$/) || text.match(/\bnivel\s+(\d+)\s+de\s+(\d+)$/);
   if (fraction) {
     const level=Number(fraction[1]), max=Number(fraction[2]);
     if (max<2 || level<1 || level>max || !Number.isSafeInteger(max)) return null;

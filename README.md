@@ -35,6 +35,7 @@ Each trail has one directory entry and a shareable sidebar overview. Numbered va
 Selecting a route option or its map track opens the shared overview with that option’s own distance, difficulty, source links and available geometry. Existing links to individual variants open the corresponding option. Guide links in `scripts/official-trails.json` still match individual records by municipality, code and name.
 
 Optional walking times and guide difficulty ratings are stored with their source URLs in `scripts/trail-details.json`, using the same municipality, code and name keys. Each field appears independently when the guide supplies it. The list and overview show an atlas grade from 1 (Very easy) to 5 (Very difficult). FCMP I–V map directly to 1–5, with III labelled Medium. Other one-based numeric scales use `1 + round(4 × (rating − 1) / (maximum − 1))`, with ties rounded upward. For example, 2/3 maps to 3/5. Low, low to moderate, moderate, moderate to high and high map to 1, 2, 3, 4 and 5 respectively. The overview also preserves the guide rating and its source.
+A MIDE assessment with the minimum score of 1 in each of its four categories maps to 1 (Very easy). The source grade preserves all four component scores.
 Where the guide describes a different distance or route shape, the record can specify that itinerary so the displayed estimate and route agree.
 
 ## Refresh the snapshot

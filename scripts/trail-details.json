@@ -117,6 +117,22 @@
       "duration": "5 h",
       "difficulty": "Moderate to high",
       "source": "https://aroucageopark.pt/percursos/viagem-a-pre-historia/"
+    },
+    "PR5ARC | Livraria do Paiva": {
+      "difficulty": "Baixa",
+      "source": "https://aroucageopark.pt/percursos/livraria-do-paiva/"
+    },
+    "PR13ARC | Na senda do Paivô": {
+      "difficulty": "Baixa",
+      "source": "https://aroucageopark.pt/percursos/pr13/"
+    },
+    "PR14ARC | Aldeia Mágica": {
+      "difficulty": "Médio/Alto",
+      "source": "https://aroucageopark.pt/percursos/aldeia-magica/"
+    },
+    "PR16ARC | S. Pedro Velho": {
+      "difficulty": "Médio/Alto",
+      "source": "https://aroucageopark.pt/percursos/s-pedro-velho/"
     }
   },
   "0108": {
@@ -134,6 +150,12 @@
       "duration": "3 h",
       "difficulty": "Easy",
       "source": "https://www.bioria.com/percurso_fermela"
+    }
+  },
+  "0109": {
+    "PR1SMF | Trilho do Rio Uíma": {
+      "difficulty": "MIDE: 1/1/1/1",
+      "source": "https://cm-feira.pt/rio-u%C3%ADma-caldas-de-s.-jorge"
     }
   },
   "0113": {
@@ -204,6 +226,40 @@
       "duration": "3 h",
       "difficulty": "Moderate",
       "source": "https://www.cm-sever.pt/cmsever/uploads/writer_file/document/146/pr9informao.pdf"
+    }
+  },
+  "0119": {
+    "PR1VLC | Varandas da Felgueira": {
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-valedecambra.pt/cmvalecambra/uploads/writer_file/document/117/Folheto_PR1VLC.pdf#page=2"
+    },
+    "PR2VLC | À N. Sra da Saúde por caminhos de antigamente": {
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-valedecambra.pt/cmvalecambra/uploads/writer_file/document/204/Folheto_PR2VLC.pdf#page=2"
+    },
+    "PR3VLC | Na Vereda do Pastor": {
+      "difficulty": "Difícil (Nível IV)",
+      "source": "https://www.cm-valedecambra.pt/cmvalecambra/uploads/writer_file/document/203/Folheto_PR3VLC.pdf#page=2"
+    },
+    "PR4VLC | Trebilhadouro": {
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-valedecambra.pt/cmvalecambra/uploads/writer_file/document/124/Folheto_PR4VLC.pdf#page=2"
+    },
+    "PR5VLC | Aldeias do Arestal": {
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-valedecambra.pt/cmvalecambra/uploads/writer_file/document/205/Folheto_PR5VLC.pdf#page=2"
+    },
+    "PR6VLC | Paraduça": {
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-valedecambra.pt/cmvalecambra/uploads/writer_file/document/206/Folheto_PR6VLC.pdf#page=2"
+    },
+    "PR7VLC | Canais de Rega de Burgães": {
+      "difficulty": "Fácil (Nível II)",
+      "source": "https://www.cm-valedecambra.pt/cmvalecambra/uploads/writer_file/document/436/PR7VLC.pdf#page=2"
+    },
+    "PR8VLC | Varandas da Freita": {
+      "difficulty": "Algo difícil (Nível III)",
+      "source": "https://www.cm-valedecambra.pt/cmvalecambra/uploads/writer_file/document/1335/folheto_pr8_varandasdafreita__1_.pdf#page=2"
     }
   },
   "0209": {
@@ -753,6 +809,44 @@
       "duration": "3 h 30 min",
       "difficulty": "Difficult",
       "source": "https://visitgondomar.cm-gondomar.pt/wp-content/uploads/sites/6/2022/05/Percursos-Pedestres-e-Parques-Urbanos-de-Gondomar-PT.pdf#page=12"
+    },
+    "PR1 GDM | Linha de Midões e os Moinhos de Jancido": {
+      "difficulty": "Fácil",
+      "source": "https://pt.wikiloc.com/trilhas-trekking/pr1-gdm-linha-de-midoes-e-os-moinhos-de-jancido-54167131"
+    },
+    "PR1.1 GDM | Linha de Midões e os Moinhos de Jancido — Variante": {
+      "difficulty": "Fácil",
+      "source": "https://pt.wikiloc.com/trilhas-trekking/pr1-1-gdm-variante-dos-moinhos-54170034"
+    },
+    "PR3.1 GDM | Trilho de Belói — Alternativa de Inverno": {
+      "difficulty": "Muito Fácil",
+      "source": "https://arquivo.pt/noFrame/replay/20250913152856id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/25"
+    },
+    "PR5 GDM | Derivação Parque de Merendas do Covelo": {
+      "difficulty": "Fácil",
+      "source": "https://arquivo.pt/noFrame/replay/20250913152956id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/28"
+    },
+    "PR6 VLG-GDM | Trilho de Silveirinhos — Derivação Piscinas S. Pedro da Cova": {
+      "difficulty": "Médio",
+      "source": "https://arquivo.pt/noFrame/replay/20250913153016id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/30"
+    }
+  },
+  "1306": {
+    "PR4 MAI | Lugares no Alto de Folgosa e S. Pedro Fins": {
+      "difficulty": "Médio (Nível III)",
+      "source": "https://www.visitmaia.pt/assets/files/Percursos%20na%20Maia%20-%20PR4%20%E2%80%93%20Lugares%20no%20Alto%20de%20Folgosa%20e%20S%C3%A3o%20Pedro%20Fins.pdf"
+    },
+    "PR3 MAI | Rota Produtos da Terra": {
+      "difficulty": "Fácil (Nível II)",
+      "source": "https://www.visitmaia.pt/assets/files/Percursos%20na%20Maia%20-%20PR3%20-%20Rota%20Produtos%20da%20Terra.pdf"
+    },
+    "PR1 MAI | Vilar de Luz": {
+      "difficulty": "Fácil (Nível II)",
+      "source": "https://www.visitmaia.pt/assets/files/Percursos%20na%20Maia%20-%20PR1-Vilar%20de%20Luz.pdf"
+    },
+    "PR2 MAI | Caminhos Rurais de Folgosa": {
+      "difficulty": "Muito Fácil",
+      "source": "https://www.visitmaia.pt/assets/files/Percursos%20na%20Maia%20-%20PR2-Caminhos%20Rurais%20de%20Folgosa.pdf"
     }
   },
   "1307": {
@@ -763,6 +857,100 @@
         "guideCode": "PR7 MCN-AMT"
       },
       "source": "https://visit.marcodecanaveses.pt/experiences/hiking/pr7-aldeias-e-margens-do-rio-ovelha"
+    }
+  },
+  "1310": {
+    "PR1 PRD | Trilho dos Moinhos": {
+      "difficulty": "Fácil",
+      "source": "https://arquivo.pt/noFrame/replay/20250913153742id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/11"
+    },
+    "PR2 PRD | Trilho de Alvre": {
+      "difficulty": "Médio",
+      "source": "https://arquivo.pt/noFrame/replay/20250913153829id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/12"
+    },
+    "PR4 PRD | Trilho das Aldeias": {
+      "difficulty": "Muito Difícil",
+      "source": "https://arquivo.pt/noFrame/replay/20250913154946id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/14"
+    },
+    "PR4.1 PRD | Trilho das Aldeias - Variante Serra de Santa Iria": {
+      "difficulty": "Médio",
+      "source": "https://arquivo.pt/noFrame/replay/20250913154930id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/15"
+    },
+    "PR4 PRD | Trilho das Aldeias - Variante Ribeirinha": {
+      "difficulty": "Fácil",
+      "source": "https://arquivo.pt/noFrame/replay/20211021092139id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/16"
+    },
+    "PR8 PRD-GDM | Trilho do Mel e do Ouro Romano": {
+      "difficulty": "Difícil",
+      "source": "https://arquivo.pt/noFrame/replay/20250913154744id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/17"
+    },
+    "PR8.1 PRD-GDM | Trilho do Mel e do Ouro Romano - Variante Explorações Antigas": {
+      "difficulty": "Médio",
+      "source": "https://arquivo.pt/noFrame/replay/20240211230806id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/18"
+    },
+    "PR8.2 PRD-GDM | Trilho do Mel e do Ouro Romano - Variante Contraste Florestal": {
+      "difficulty": "Fácil",
+      "source": "https://arquivo.pt/noFrame/replay/20250913154820id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/19"
+    },
+    "PR9 PRD-GDM | Trilho Histórico": {
+      "difficulty": "Médio",
+      "source": "https://arquivo.pt/noFrame/replay/20250913155023id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/21"
+    },
+    "PR10 PRD-GDM | Trilho Vale de Aguiar": {
+      "difficulty": "Médio",
+      "source": "https://arquivo.pt/noFrame/replay/20250913154650id_/https://dev-trailexplorer.primelayer.pt/detalhes/percurso/22"
+    },
+    "PR2 AG | Trilho da Peregrinação": {
+      "difficulty": "Baixo",
+      "source": "https://www.cm-paredes.pt/uploads/writer_file/document/584/FOLHETO_Aguiar_de_Sousa.pdf#page=2"
+    },
+    "PR3 PRD | Trilho da Ribeira de Santa Comba": {
+      "difficulty": "Média",
+      "source": "https://porto.purpleprofile.pt/wp-content/uploads/2025/01/PRD_DESD_PR-03.pdf#page=2"
+    }
+  },
+  "1313": {
+    "PR1PVZ | Ecomuseu de São Pedro de Rates": {
+      "difficulty": "Fácil",
+      "source": "https://www.cm-pvarzim.pt/content/uploads/2019/07/18-ecomuseu-rates-desdobravel.pdf"
+    }
+  },
+  "1314": {
+    "PR1STS | Histórico Pré-Industrial": {
+      "difficulty": "Algo difícil - Nível 3 de 5",
+      "source": "https://www.cm-stirso.pt/conhecer/planear-experiencias/diversao-bem-estar/rede-percursos-pedestres/pr-1-sts-historico-pre-industrial"
+    },
+    "PR5STS | Moinhos do Fojo": {
+      "difficulty": "Algo difícil - Nível 3 de 5",
+      "source": "https://www.cm-stirso.pt/conhecer/planear-experiencias/diversao-bem-estar/rede-percursos-pedestres/pr-5-sts-moinhos-do-fojo"
+    },
+    "PR2 STS | Padrão": {
+      "difficulty": "Algo difícil - Nível 3 de 5",
+      "source": "https://www.cm-stirso.pt/conhecer/planear-experiencias/diversao-bem-estar/rede-percursos-pedestres/pr-2-sts-padrao"
+    },
+    "PR3 STS | Rio Leça": {
+      "difficulty": "Fácil - Nível 2 de 5",
+      "source": "https://www.cm-stirso.pt/conhecer/planear-experiencias/diversao-bem-estar/rede-percursos-pedestres/pr-3-sts-rio-leca"
+    },
+    "PR6 STS | Vale do Leça - Circular": {
+      "difficulty": "Algo difícil - Nível 3 de 5",
+      "source": "https://www.cm-stirso.pt/conhecer/planear-experiencias/diversao-bem-estar/rede-percursos-pedestres/pr-6-sts-vale-do-leca-circular"
+    },
+    "PR6 STS | Vale do Leça - Linear": {
+      "difficulty": "Algo difícil - Nível 3 de 5",
+      "source": "https://www.cm-stirso.pt/conhecer/planear-experiencias/diversao-bem-estar/rede-percursos-pedestres/pr-6-sts-vale-do-leca-linear"
+    },
+    "PR7 STS | Entre Mosteiros": {
+      "difficulty": "Algo difícil - Nível 3 de 5",
+      "source": "https://www.cm-stirso.pt/conhecer/planear-experiencias/diversao-bem-estar/rede-percursos-pedestres/pr-7-sts-entre-mosteiros"
+    },
+    "PR8 STS | Quintas e Parques": {
+      "difficulty": "Algo Difícil - Nível 3 de 5",
+      "source": "https://www.cm-stirso.pt/conhecer/planear-experiencias/diversao-bem-estar/rede-percursos-pedestres/pr-8-sts-quintas-e-parques"
+    },
+    "PR4 | Abraço": {
+      "difficulty": "III",
+      "source": "https://www.cm-stirso.pt/cmsantotirso/uploads/writer_file/document/5080/folhetopr4.pdf"
     }
   },
   "1315": {
@@ -804,6 +992,14 @@
         "form": "Linear"
       },
       "source": "https://arquivo.pt/wayback/20240126184026/https://www.cm-viladoconde.pt/cmviladoconde/uploads/writer_file/document/633/20121102173515769470.gpx"
+    },
+    "PR4 VCD | Rota do Mosteiro de Vairão": {
+      "difficulty": "Médio (Nível III)",
+      "source": "https://www.visitviladoconde.pt/turismoviladoconde/uploads/writer_file/document/603/pr4_vcd_rota_do_mosteiro_de_vairao.pdf#page=2"
+    },
+    "PR6 VCD | Rota da Ponte Românica de Arcos": {
+      "difficulty": "Fácil (Nível II)",
+      "source": "https://www.visitviladoconde.pt/turismoviladoconde/uploads/writer_file/document/1082/pr6_vcd_rota_da_ponte_romanica_de_arcos.pdf#page=2"
     }
   },
   "1413": {
